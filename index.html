@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>物料扫码登记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #F5F7FA;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 56px 0 36px;
+            width: 100%;
+        }
+
+        .header-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, #4A7BF7 0%, #3B6DE5 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 28px rgba(74, 123, 247, 0.32);
+        }
+
+        .header-icon svg {
+            width: 42px;
+            height: 42px;
+            fill: white;
+        }
+
+        .header h1 {
+            font-size: 23px;
+            font-weight: 700;
+            color: #1A1A2E;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #909399;
+            margin-top: 8px;
+        }
+
+        .actions {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .action-card {
+            display: block;
+            text-decoration: none;
+            border-radius: 18px;
+            padding: 26px 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .action-card:active {
+            transform: scale(0.97);
+        }
+
+        .action-card.inbound {
+            background: linear-gradient(135deg, #4A7BF7 0%, #3B6DE5 100%);
+            box-shadow: 0 8px 24px rgba(74, 123, 247, 0.30);
+        }
+
+        .action-card.return {
+            background: linear-gradient(135deg, #F56C6C 0%, #E64C4C 100%);
+            box-shadow: 0 8px 24px rgba(245, 108, 108, 0.30);
+        }
+
+        .action-card .card-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .action-card .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .action-card .card-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .action-card .card-text {
+            flex: 1;
+        }
+
+        .action-card .card-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .action-card .card-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .action-card .card-arrow {
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .action-card .card-arrow svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -8%;
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .action-card::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 36px 0 28px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: #C0C4CC;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+        </div>
+        <h1>物料扫码登记</h1>
+        <p>请选择需要进行的操作</p>
+    </div>
+
+    <div class="actions">
+        <a class="action-card inbound" href="https://scnmobbkccy9.feishu.cn/base/GVlIb5XLSasAchsiWJecopIRn2d?table=tblIgYqzHaDGj4In&view=vewVzoBJW0?prefill_%E8%AE%A2%E5%8D%95%E5%8F%B7=&prefill_%E6%9D%A5%E6%96%99%E6%97%A5%E6%9C%9F=Invalid%20Date&prefill_%E5%85%A5%E5%BA%93%E7%8A%B6%E6%80%81=undefined&prefill_%E4%BE%9B%E5%BA%94%E5%95%86=&prefill_%E7%89%A9%E6%96%99%E7%B1%BB%E5%9E%8B=&prefill_%E7%89%A9%E6%96%99%E5%90%8D%E7%A7%B0=&prefill_%E5%9E%8B%E5%8F%B7=&prefill_%E6%9D%A5%E6%96%99%E6%95%B0%E9%87%8F=&prefill_%E5%9B%BA%E4%BB%B6_BIOS=&prefill_%E7%89%A9%E6%96%99%E5%8F%98%E6%9B%B4=&prefill_%E5%A4%87%E6%B3%A8=">
+            <div class="card-content">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                </div>
+                <div class="card-text">
+                    <div class="card-title">来料入库</div>
+                    <div class="card-desc">扫描登记新物料入库信息</div>
+                </div>
+                <div class="card-arrow">
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </div>
+            </div>
+        </a>
+
+        <a class="action-card return" href="https://scnmobbkccy9.feishu.cn/base/GVlIb5XLSasAchsiWJecopIRn2d?table=tblBYJngQ6lfh3CH&view=vewk7eQMVh&prefill_%E6%9D%A5%E6%96%99%E6%97%A5%E6%9C%9F=Invalid%2BDate&prefill_%E5%85%A5%E5%BA%93%E7%8A%B6%E6%80%81=undefined&prefill_%E4%BE%9B%E5%BA%94%E5%95%86=&prefill_%E7%89%A9%E6%96%99%E7%B1%BB%E5%9E%8B=&prefill_%E7%89%A9%E6%96%99%E5%90%8D%E7%A7%B0=&prefill_%E5%9E%8B%E5%8F%B7=&prefill_%E6%9D%A5%E6%96%99%E6%95%B0%E9%87%8F=&prefill_%E5%9B%BA%E4%BB%B6_BIOS=&prefill_%E7%89%A9%E6%96%99%E5%8F%98%E6%9B%B4=&prefill_%E5%A4%87%E6%B3%A8=?prefill_%E8%AE%A2%E5%8D%95%E5%8F%B7=&prefill_%E9%80%80%E8%B4%A7%E6%97%A5%E6%9C%9F=Invalid%20Date&prefill_%E9%80%80%E8%B4%A7%E7%8A%B6%E6%80%81=undefined&prefill_%E4%BE%9B%E5%BA%94%E5%95%86=&prefill_%E7%89%A9%E6%96%99%E7%B1%BB%E5%9E%8B=&prefill_%E7%89%A9%E6%96%99%E5%90%8D%E7%A7%B0=&prefill_%E5%9E%8B%E5%8F%B7=&prefill_%E6%9D%A5%E6%96%99%E6%95%B0%E9%87%8F=&prefill_%E9%80%80%E8%B4%A7%E6%95%B0%E9%87%8F=&prefill_%E9%80%80%E8%B4%A7%E5%8E%9F%E5%9B%A0=&prefill_%E5%A4%84%E7%90%86%E4%BA%BA=&prefill_%E5%A4%87%E6%B3%A8=">
+            <div class="card-content">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+                </div>
+                <div class="card-text">
+                    <div class="card-title">退货登记</div>
+                    <div class="card-desc">扫描登记物料退货信息</div>
+                </div>
+                <div class="card-arrow">
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="footer">
+        <p>微信扫码即可快速登记</p>
+    </div>
+</body>
+</html>
